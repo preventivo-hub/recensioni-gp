@@ -1,0 +1,43 @@
+{
+ "voto": 4.8,
+ "totale": 160,
+ "perStelle": {
+  "1": 5,
+  "2": 1,
+  "3": 4,
+  "4": 5,
+  "5": 145
+ },
+ "aggiornato": "2026-12-02T16:47:39.297Z",
+ "profilo": "https://www.google.com/maps?cid=16232633603448800122",
+ "recensioni": [
+  {
+   "nome": "Giulia Guarnaccia",
+   "stelle": 5,
+   "testo": "Lavoro preciso, ordinato e pulito. I ragazzi si sono presentati puntuali e sono stati molto gentili, pronti a rispondere a ogni nostra osservazione. Il giardino è perfetto!",
+   "quando": "una settimana fa",
+   "ts": "2026-11-22T10:42:33.493Z"
+  },
+  {
+   "nome": "Samuel Ponzinibbi",
+   "stelle": 5,
+   "testo": "La squadra ha gestito la rimozione del vecchio manto erboso e la posa del nuovo prato sintetico con una cura meticolosa e una pulizia ineccepibile, sia durante che a fine lavori. Il risultato finale è semplicemente perfetto, ordinato e di grande impatto visivo.",
+   "quando": "2 settimane fa",
+   "ts": "2026-11-14T10:41:05.215Z"
+  },
+  {
+   "nome": "Eleonora",
+   "stelle": 5,
+   "testo": "I ragazzi di Giardino Perfetto capitanati da Antonio e Vincenzo sono stati eccezionali. Hanno reso la mia area esterna un paradiso. Consiglio!",
+   "quando": "2 settimane fa",
+   "ts": "2026-11-13T15:00:23.389Z"
+  },
+  {
+   "nome": "Monica ortolani",
+   "stelle": 5,
+   "testo": "Sono rimasta soddisfatta del lavoro: i ragazzi di Giardino Perfetto sono stati puntuali, veloci e puliti nel sistemare il mio giardino con l'erba sintetica… finalmente ho un bel prato!",
+   "quando": "novembre 2026",
+   "ts": "2026-11-11T12:00:00.000Z"
+  }
+ ]
+}

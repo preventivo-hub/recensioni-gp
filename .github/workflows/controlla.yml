@@ -1,0 +1,41 @@
+name: Controlla recensioni Google
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # ogni ora
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: recensioni
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Legge Google
+        run: node controlla.mjs
+      - name: Avvisa se ci sono novità
+        if: hashFiles('avviso.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create negativa --color B60205 --description "Recensione sotto le 4 stelle o controllo fermo" 2>/dev/null || true
+          gh label create novita --color 0E8A16 --description "Recensione nuova" 2>/dev/null || true
+          gh issue create --title "$(cat avviso-titolo.txt)" --body-file avviso.md --label "$(cat avviso-etichetta.txt)" --assignee "${{ github.repository_owner }}"
+          rm -f avviso.md avviso-titolo.txt avviso-etichetta.txt
+      - name: Salva i dati
+        run: |
+          git config user.name "controllo-recensioni"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A recensioni.json dati
+          git diff --cached --quiet || (git commit -q -m "Recensioni: $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q)
